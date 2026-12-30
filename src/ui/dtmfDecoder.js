@@ -8,7 +8,7 @@ import {
 import { fft } from "../dsp/fft.js";
 import { hanning } from "../dsp/stft.js";
 
-/** Tần số hàng / cột ITU-T Q.23 */
+/** ITU-T Q.23 row and column frequencies */
 const ROW_HZ = Object.freeze([697, 770, 852, 941]);
 const COL_HZ = Object.freeze([1209, 1336, 1477, 1633]);
 
@@ -405,7 +405,7 @@ function mountDtmfDecoder(root) {
   let stableDigit = /** @type {string | null} */ (null);
   let stableCount = 0;
 
-  /** Chuỗi phím chờ phát nội bộ */
+  /** Queue of keypad tones to play locally */
   let pendingKeys = "";
 
   let playbackStickyUntilMs = 0;
@@ -534,7 +534,7 @@ function mountDtmfDecoder(root) {
     statusEl.textContent = `Đang phát chuỗi «${str}» (${chars.length} tone)`;
   }
 
-  /** Một tone ngay lập tức (vd. từ lịch sử) */
+  /** Play one tone immediately, for example from history */
   function playDtmfSingle(lowHz, highHz, labelCh) {
     if (hasLiveMicStream()) {
       statusEl.textContent =

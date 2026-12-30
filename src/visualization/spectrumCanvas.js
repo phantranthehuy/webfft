@@ -356,7 +356,7 @@ export function drawSpectrumFrame(canvas, analyser, opts) {
     return;
   }
 
-  /* Waterfall — cuộn phần phổ; band dưới cố định cho trục Hz */
+  /* Scroll the spectrogram while keeping the frequency axis fixed. */
   const wfPadL = 44 * sx;
   const wfPadR = 12 * sx;
   let bottomBand = Math.ceil(30 * sy);

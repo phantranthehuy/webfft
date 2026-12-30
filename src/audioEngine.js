@@ -164,7 +164,7 @@ export async function initAudio() {
   try {
     sharedStream = await navigator.mediaDevices.getUserMedia(RAW_MIC_CONSTRAINTS);
   } catch {
-    /* Một số thiết bị/Android từ chối ràng buộc chi tiết — thử profile đơn giản. */
+    /* Retry with simpler constraints on devices that reject the detailed audio profile. */
     sharedStream = await navigator.mediaDevices.getUserMedia({ audio: true });
   }
 

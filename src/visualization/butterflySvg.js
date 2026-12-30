@@ -82,7 +82,7 @@ function mapAsciiDigits(s, map) {
   return out;
 }
 
-/** Chuỗi một khối Wₙᵏ (Unicode) — tránh `<tspan>`/baseline-shift (Safari hay vỡ vị trí). */
+/** Render Wₙᵏ as Unicode to avoid Safari SVG baseline positioning issues. */
 function formatTwiddleUnicode(N, kInt) {
   return `W${mapAsciiDigits(String(N), UNICODE_SUB_DIGITS)}${mapAsciiDigits(String(kInt), UNICODE_SUP_DIGITS)}`;
 }
@@ -107,7 +107,7 @@ function appendTwiddleSvgText(parentG, twiddleBase, twiddleExp, cx, cy) {
 
 /** Twiddle trên nhánh đầu vào dưới (trước nút bướm): đoạn (x0,yb)→(x1,yt), gần nút trái. */
 const TWIDDLE_ON_LOWER_INPUT_DIAG_T = 0.3;
-/** Nhãn trừ đặt ngay trước nút cộng/trừ phía dưới. */
+/** Place the minus label before the lower add/subtract node. */
 const MINUS_NEAR_RIGHT_T = 0.9;
 
 /**

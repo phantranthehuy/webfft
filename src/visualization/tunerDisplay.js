@@ -69,7 +69,7 @@ export function drawTunerFrame(canvas, state) {
   ctx.fillRect(0, 0, cssW, cssH);
 
   const pad = 18;
-  /** Khối nốt / Hz đặt cao hơn một chút; các dòng cách nhau rộng hơn */
+  /** Raise the note and frequency block and increase line spacing. */
   const centerY = cssH * 0.31;
   const noteDy = -14;
   const hzDyMul = 0.56;

@@ -234,7 +234,7 @@ async function connectAnalyzerMic() {
   }
 }
 
-/** Khi đã Start Audio trước rồi mới vào tab — sự kiện có thể đã phát trước khi mount. */
+/** Audio may have started before this tab mounted. */
 async function connectAnalyzerMicIfPrimed() {
   if (!hasLiveMicStream() || !getSharedAudioContext()) return;
   if (ctxAudio && analyser && srcNode) return;

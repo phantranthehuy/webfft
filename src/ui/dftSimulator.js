@@ -886,7 +886,7 @@ function mountDftSimulator(root) {
   root.append(grid, kStepDock);
   typesetMath(root);
 
-  /** @param {number[]} opts đã sắp tăng dần */
+  /** @param {number[]} opts sorted in ascending order */
   function nearestChoice(opts, v) {
     let best = opts[0];
     let bestD = Math.abs(best - v);

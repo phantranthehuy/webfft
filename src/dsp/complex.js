@@ -67,7 +67,7 @@ export default class Complex {
     return new Complex(re, im);
   }
 
-  /** @returns {number} độ lớn |z| */
+  /** @returns {number} magnitude |z| */
   magnitude() {
     return Math.hypot(this.re, this.im);
   }
@@ -77,7 +77,7 @@ export default class Complex {
     return Math.atan2(this.im, this.re);
   }
 
-  /** @returns {Complex} liên hợp */
+  /** @returns {Complex} complex conjugate */
   conjugate() {
     return new Complex(this.re, -this.im);
   }

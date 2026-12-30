@@ -74,7 +74,7 @@ export function blackman(N) {
   return w;
 }
 
-/** Các hàm cửa sổ theo độ dài N (Float64Array). */
+/** Window functions of length N (Float64Array). */
 export const windowFunctions = {
   hanning,
   hamming,
